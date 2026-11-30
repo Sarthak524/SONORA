@@ -1,0 +1,6 @@
+{
+  "name": "SONORA",
+  "description": "SONORA — Voice-first environmental intelligence platform for accessible sound awareness and searchable environmental memory.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

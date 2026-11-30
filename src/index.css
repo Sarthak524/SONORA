@@ -1,0 +1,209 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* Light Theme Tokens */
+  --bg-primary: #F5F7FA;
+  --bg-secondary: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-elevated: #EDF2F7;
+  --border-subtle: #D4DEE9;
+  --border-strong: #B6C5D6;
+  --text-primary: #0B1220;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+  --accent-primary: #0D9488;
+  --accent-primary-hover: #0F766E;
+  --accent-primary-fg: #FFFFFF;
+  --accent-primary-soft: rgba(13, 148, 136, 0.1);
+  --accent-secondary: #2563EB;
+  --accent-secondary-soft: rgba(37, 99, 235, 0.1);
+  --priority-high: #DC2626;
+  --priority-high-soft: rgba(220, 38, 38, 0.1);
+  --priority-medium: #B45309;
+  --priority-medium-soft: rgba(180, 83, 9, 0.1);
+  --priority-low: #0D9488;
+  --priority-low-soft: rgba(13, 148, 136, 0.1);
+  --focus-ring: #0D9488;
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+html.dark {
+  /* Dark Theme Tokens (Specified SONORA Palette) */
+  --bg-primary: #0B1220;
+  --bg-secondary: #111C2E;
+  --bg-card: #162338;
+  --bg-elevated: #1D2D47;
+  --border-subtle: #26364B;
+  --border-strong: #374B66;
+  --text-primary: #F4F7FB;
+  --text-secondary: #A3B0C2;
+  --text-muted: #7F8FA4;
+  --accent-primary: #36D6C0;
+  --accent-primary-hover: #2BC2AD;
+  --accent-primary-fg: #071318;
+  --accent-primary-soft: rgba(54, 214, 192, 0.12);
+  --accent-secondary: #65B8FF;
+  --accent-secondary-soft: rgba(101, 184, 255, 0.12);
+  --priority-high: #F87171;
+  --priority-high-soft: rgba(248, 113, 113, 0.12);
+  --priority-medium: #FBBF24;
+  --priority-medium-soft: rgba(251, 191, 36, 0.12);
+  --priority-low: #36D6C0;
+  --priority-low-soft: rgba(54, 214, 192, 0.12);
+  --focus-ring: #36D6C0;
+}
+
+html.high-contrast:not(.dark) {
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-elevated: #F1F5F9;
+  --border-subtle: #0F172A;
+  --border-strong: #000000;
+  --text-primary: #000000;
+  --text-secondary: #0F172A;
+  --text-muted: #1E293B;
+  --accent-primary: #005A50;
+  --accent-primary-hover: #00423A;
+  --accent-primary-fg: #FFFFFF;
+  --accent-secondary: #1D4ED8;
+  --priority-high: #B91C1C;
+  --priority-medium: #92400E;
+  --priority-low: #005A50;
+  --focus-ring: #000000;
+}
+
+html.dark.high-contrast {
+  --bg-primary: #000000;
+  --bg-secondary: #080E1A;
+  --bg-card: #0D1626;
+  --bg-elevated: #14223A;
+  --border-subtle: #64748B;
+  --border-strong: #E2E8F0;
+  --text-primary: #FFFFFF;
+  --text-secondary: #E2E8F0;
+  --text-muted: #CBD5E1;
+  --accent-primary: #5CECE0;
+  --accent-primary-hover: #36D6C0;
+  --accent-primary-fg: #000000;
+  --accent-secondary: #93C5FD;
+  --priority-high: #FCA5A5;
+  --priority-medium: #FDE047;
+  --priority-low: #5CECE0;
+  --focus-ring: #FFFFFF;
+}
+
+html {
+  font-size: 16px;
+  font-family: var(--font-body);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html.large-text {
+  font-size: 19px;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Accessible Focus Ring */
+*:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+html.accessibility-mode *:focus-visible,
+html.high-contrast *:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+html.high-contrast .sonora-surface {
+  border-width: 1.5px;
+}
+
+/* Subtle Radar & Waveform Animations (disabled cleanly in reduced motion) */
+@keyframes sonora-wave-breathe {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.03);
+    opacity: 0.72;
+  }
+}
+
+@keyframes sonora-radar-sweep {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sonora-bar-pulse {
+  0%, 100% {
+    transform: scaleY(0.45);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.sonora-wave-subtle {
+  animation: sonora-wave-breathe 4.5s ease-in-out infinite;
+}
+
+.sonora-radar-sweep {
+  animation: sonora-radar-sweep 6s linear infinite;
+}
+
+.sonora-bar-active {
+  animation: sonora-bar-pulse 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html.reduced-motion *,
+html.reduced-motion *::before,
+html.reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
